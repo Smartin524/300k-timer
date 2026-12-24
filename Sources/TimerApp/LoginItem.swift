@@ -4,6 +4,7 @@ import ServiceManagement
 @MainActor
 enum LoginItem {
     static func ensureEnabled() {
+        guard !UserDefaults.standard.bool(forKey: "DisableAutomaticLoginRegistration") else { return }
         // Only register when absent, so a pending approval is not prompted again on every launch.
         guard [.notRegistered, .notFound].contains(SMAppService.mainApp.status) else { return }
         do { try SMAppService.mainApp.register() } catch {
